@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Выбор журнала</title>
+    </head>
+    <body>
+        <a href="{{ url_for('make_data') }}">Создать класс, ученика или предмет</a>
+
+        <h2>Выберите класс и предмет</h2>
+
+        <table>
+            <tr>
+                <th>Класс</th>
+                <th>Предмет</th>
+                <th>Открыть</th>
+            </tr>
+
+            {% for class in classes %}
+                {% for subject in class.subjects %}
+                <tr>
+                    <td>{{ class.name }}</td>
+                    <td>{{ subject.name }}</td>
+                    <td>
+                        <a href="/journal/{{ class.id }}/{{ subject.id }}">Открыть</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% endfor %}
+        </table>
+    </body>
+</html>

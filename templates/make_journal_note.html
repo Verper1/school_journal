@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Добавление записи</title>
+    </head>
+    <body>
+        <h1>Добавление записи в журнал</h1>
+
+        {% if students %}
+            <form method="post" action="/add_journal_note">
+
+                <input type="hidden" name="class_id" value="{{ class_id }}">
+                <input type="hidden" name="subject_id" value="{{ subject_id }}">
+
+                <select name="student_id">
+                    {% for student in students %}
+                        <option value="{{ student.id }}">
+                            {{ student.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <select name="grade">
+                    {% for grade in grades %}
+                        <option value="{{ grade }}">
+                            {{ grade }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Добавить</button>
+            </form>
+        {% else %}
+            <p>В этом классе нет учеников</p>
+        {% endif %}
+
+        <a href="{{ url_for('journal', class_id=class_id, subject_id=subject_id) }}">Назад</a>
+    </body>
+</html>
