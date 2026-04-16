@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Журнал</title>
+    </head>
+    <body>
+        <h1>Журнал</h1>
+
+        {% if records %}
+            {% for note in records %}
+                <p>
+                    Студент: {{ note.student.name }} |
+                    Оценка: {{ note.grade }}
+                </p>
+            {% endfor %}
+        {% else %}
+            <p>Записей нет</p>
+        {% endif %}
+
+        <a href="{{ url_for('make_journal_note', class_id=class_id, subject_id=subject_id) }}">
+            Создать запись
+        </a>
+        <br>
+        <a href="{{ url_for('index') }}">Назад</a>
+    </body>
+</html>

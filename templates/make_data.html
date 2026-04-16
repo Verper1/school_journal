@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Ввести данные</title>
+    </head>
+    <body>
+        <h2>Добавить класс</h2>
+        <form method="post" action="/create_class">
+            <input name="name" placeholder="Название класса">
+            <button type="submit">Добавить</button>
+        </form>
+
+        {% if classes %}
+            <h2>Добавить предмет</h2>
+            <form method="post" action="/create_subject">
+                <input name="name" placeholder="Название предмета">
+                <select name="class_id">
+                    {% for class in classes %}
+                        <option value="{{ class.id }}">
+                            {{ class.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Добавить</button>
+            </form>
+
+            {% if subjects %}
+                <h2>Добавить ученика</h2>
+                <form method="post" action="/create_student">
+                    <input name="name" placeholder="Имя ученика"><br><br>
+                    <select name="class_id">
+                        {% for class_ in classes %}
+                            <option value="{{ class_.id }}">
+                                {{ class_.name }}
+                            </option>
+                        {% endfor %}
+                    </select><br><br>
+                    <button type="submit">Добавить</button>
+                </form>
+            {% endif %}
+        {% else %}
+            <p>Невозможно добавить ученика! В журнале нет классов.</p>
+        {% endif %}
+
+        <a href="{{ url_for('index') }}">Назад</a>
+    </body>
+</html>
